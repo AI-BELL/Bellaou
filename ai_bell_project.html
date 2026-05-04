@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI BELL PROJECT | Plan de Negocio Interactivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Colores principales más vibrantes (HSL) */
+            --primary: hsl(235, 82%, 60%);
+            --primary-dark: hsl(235, 70%, 50%);
+            --primary-light: hsl(235, 82%, 70%);
+
+            --secondary: hsl(188, 94%, 45%);
+            --secondary-dark: hsl(188, 85%, 38%);
+
+            --accent: hsl(280, 75%, 60%);
+
+            /* Colores funcionales más saturados */
+            --success: hsl(142, 76%, 45%);
+            --warning: hsl(38, 92%, 50%);
+            --danger: hsl(0, 84%, 60%);
+
+            /* Grises modernos */
+            --dark: hsl(220, 39%, 11%);
+            --gray: hsl(215, 16%, 47%);
+            --light: hsl(210, 40%, 98%);
+
+            /* Gradientes */
+            --gradient-1: linear-gradient(135deg, hsl(235, 82%, 60%), hsl(280, 75%, 60%));
+            --gradient-2: linear-gradient(135deg, hsl(188, 94%, 45%), hsl(235, 82%, 60%));
+            --gradient-hero: linear-gradient(135deg, hsl(235, 70%, 58%) 0%, hsl(280, 65%, 55%) 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--gradient-hero);
+            min-height: 100vh;
+            font-weight: 400;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow:
+                0 1px 3px rgba(0, 0, 0, 0.05),
+                0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.12),
+                0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            outline: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow:
+                0 8px 25px rgba(79, 70, 229, 0.5),
+                0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .tab-btn {
+            padding: 14px 24px;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+            position: relative;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px 8px 0 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tab-btn:hover::before {
+            opacity: 1;
+        }
+
+        .tab-btn.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom-color: var(--secondary);
+        }
+
+        .tab-btn.active::before {
+            opacity: 1;
+        }
+
+        .tool-content {
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .risk-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            border-left: 5px solid var(--primary);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .risk-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg,
+                    transparent 0%,
+                    rgba(79, 70, 229, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .risk-card:hover::before {
+            opacity: 1;
+        }
+
+        .risk-card:hover {
+            transform: translateX(8px) scale(1.02);
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.12),
+                -5px 0 20px rgba(79, 70, 229, 0.2);
+        }
+
+        .hero-gradient {
+            background: var(--gradient-hero);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at center,
+                    rgba(255, 255, 255, 0.1) 0%,
+                    transparent 70%);
+            animation: rotate-slow 30s linear infinite;
+            top: -25%;
+            left: -25%;
+        }
+
+        .hero-gradient::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle,
+                    rgba(6, 182, 212, 0.3) 0%,
+                    transparent 70%);
+            animation: float 6s ease-in-out infinite;
+            border-radius: 50%;
+        }
+
+        @keyframes rotate-slow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-30px) scale(1.1);
+            }
+        }
+
+        .hero-gradient>div {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-gradient h1 {
+            animation: slideInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+        }
+
+        .hero-gradient p {
+            animation: slideInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .glass-effect {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navegación Fija -->
+    <nav class="fixed top-0 w-full z-50 glass-effect">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">🔔</span>
+                    <span class="font-bold text-xl text-white">AI BELL PROJECT</span>
+                </div>
+                <div class="hidden md:flex gap-6">
+                    <a href="#vision" class="text-white hover:text-cyan-300 transition">Visión</a>
+                    <a href="#tools" class="text-white hover:text-cyan-300 transition">IA en Vivo</a>
+                    <a href="#business" class="text-white hover:text-cyan-300 transition">Negocio</a>
+                    <a href="#risks" class="text-white hover:text-cyan-300 transition">Riesgos</a>
+                    <a href="#tech" class="text-white hover:text-cyan-300 transition">Tecnología</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="vision" class="pt-32 pb-20 hero-gradient text-white">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold mb-6">
+                ✨ Centro de Inteligencia Artificial 2026
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                Infraestructura de IA<br />
+                <span class="text-cyan-300">para Empresas del Futuro</span>
+            </h1>
+            <p class="text-xl text-white/90 max-w-3xl mx-auto mb-10">
+                Autonomía operativa mediante arquitecturas Multi-Cloud, soberanía de datos y mitigación activa de
+                riesgos.
+            </p>
+            <div class="flex gap-4 justify-center flex-wrap">
+                <a href="#tools" class="btn btn-primary text-lg">Probar Herramientas IA ✨</a>
+                <a href="#business" class="btn glass-effect text-white">Ver Modelo de Negocio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Herramientas IA -->
+    <section id="tools" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-black text-white text-center mb-4">
+                ✨ Centro de Inteligencia Operativa
+            </h2>
+            <p class="text-center text-cyan-300 mb-12 italic">
+                Experimenta el poder de Gemini 2.5 Flash en tiempo real
+            </p>
+
+            <!-- Configuración API -->
+            <div class="card mb-8">
+                <label class="block mb-2 font-semibold text-gray-700">API Key de Gemini:</label>
+                <input type="password" id="api-key" class="input-field"
+                    placeholder="Ingresa tu API Key de Google Gemini..." />
+                <p class="text-sm text-gray-500 mt-2">💡 Obtén tu API key en: <a
+                        href="https://aistudio.google.com/app/apikey" target="_blank"
+                        class="text-blue-600 underline">Google AI Studio</a></p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="bg-slate-800 rounded-t-2xl overflow-x-auto mb-0">
+                <div class="flex gap-2 p-2 min-w-max">
+                    <button onclick="switchTab('usecases')" id="tab-usecases" class="tab-btn active">💡 Casos de
+                        Uso</button>
+                    <button onclick="switchTab('negotiation')" id="tab-negotiation" class="tab-btn">🤝 Simulador
+                        Negociación</button>
+                    <button onclick="switchTab('audit')" id="tab-audit" class="tab-btn">🔍 Auditoría</button>
+                    <button onclick="switchTab('techceo')" id="tab-techceo" class="tab-btn">📢 Tech-to-CEO</button>
+                    <button onclick="switchTab('roi')" id="tab-roi" class="tab-btn">📈 ROI</button>
+                </div>
+            </div>
+
+            <!-- Contenido de Tabs -->
+            <div class="bg-slate-800 rounded-b-2xl p-8">
+
+                <!-- Casos de Uso -->
+                <div id="content-usecases" class="tool-content">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-white font-bold text-xl mb-4">💡 Generador de Oportunidades</h3>
+                            <p class="text-gray-400 text-sm mb-4">Descubre oportunidades de automatización específicas
+                                para tu industria</p>
+                            <input type="text" id="usecase-industry" class="input-field mb-4"
+                                placeholder="Ej: Agricultura, Banca, Retail..." />
+                            <button onclick="generateUseCases()" id="btn-usecases"
+                                class="btn btn-primary w-full">Generar Ideas ✨</button>
+                        </div>
+                        <div id="usecase-result" class="bg-slate-900 p-6 rounded-xl text-gray-300 hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Negociación -->
+                <div id="content-negotiation" class="tool-content hidden">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-white font-bold text-xl mb-4">🤝 Simulador de Objeciones</h3>
+                            <p class="text-gray-400 text-sm mb-4">Practica el manejo de objeciones comerciales difíciles
+                            </p>
+                            <select id="negotiation-objection" class="input-field mb-4">
+                                <option>Es demasiado caro para nosotros</option>
+                                <option>Nos preocupa la seguridad de datos</option>
+                                <option>Ya tenemos equipo interno</option>
+                                <option>La IA comete muchos errores</option>
+                                <option>Necesitamos ROI garantizado</option>
+                            </select>
+                            <button onclick="simulateNegotiation()" id="btn-negotiation"
+                                class="btn btn-primary w-full">Generar Respuesta ✨</button>
+                        </div>
+                        <div id="negotiation-result" class="bg-slate-900 p-6 rounded-xl text-gray-300 italic hidden">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Auditoría -->
+                <div id="content-audit" class="tool-content hidden">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-white font-bold text-xl mb-4">🔍 Auditoría de Procesos</h3>
+                            <textarea id="process-input" class="input-field h-32 mb-4"
+                                placeholder="Describe un proceso manual que quieras optimizar..."></textarea>
+                            <button onclick="auditProcess()" id="btn-audit" class="btn btn-primary w-full">Analizar
+                                ✨</button>
+                        </div>
+                        <div id="audit-result" class="bg-slate-900 p-6 rounded-xl text-gray-300 hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Tech to CEO -->
+                <div id="content-techceo" class="tool-content hidden">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-white font-bold text-xl mb-4">📢 Traductor Técnico</h3>
+                            <p class="text-gray-400 text-sm mb-4">Convierte conceptos técnicos en valor de negocio</p>
+                            <select id="tech-concept" class="input-field mb-4">
+                                <option>RAG (Retrieval-Augmented Generation)</option>
+                                <option>Vector Embeddings</option>
+                                <option>LLM Fine-tuning</option>
+                                <option>Prompt Orchestration</option>
+                            </select>
+                            <button onclick="translateToCEO()" id="btn-techceo" class="btn btn-primary w-full">Traducir
+                                ✨</button>
+                        </div>
+                        <div id="techceo-result" class="bg-slate-900 p-6 rounded-xl text-gray-300 italic hidden"></div>
+                    </div>
+                </div>
+
+                <!-- ROI -->
+                <div id="content-roi" class="tool-content hidden">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-white font-bold text-xl mb-4">📈 Calculadora ROI</h3>
+                            <input type="number" id="roi-hourly" value="25" class="input-field mb-4"
+                                placeholder="Coste por hora ($)" />
+                            <input type="number" id="roi-hours" value="160" class="input-field mb-4"
+                                placeholder="Horas/mes a automatizar" />
+                            <button onclick="estimateROI()" id="btn-roi" class="btn btn-primary w-full">Calcular Ahorro
+                                ✨</button>
+                        </div>
+                        <div id="roi-result" class="bg-slate-900 p-6 rounded-xl text-center hidden">
+                            <div id="roi-display" class="text-5xl font-black text-green-400 mb-2"></div>
+                            <div class="text-sm text-gray-400">Ahorro Anual Estimado</div>
+                            <div id="roi-analysis"
+                                class="text-gray-300 text-sm mt-4 pt-4 border-t border-gray-700 italic"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Riesgos -->
+    <section id="risks" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-title">🔍 Gestión de Riesgos</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Convertimos los puntos ciegos de la industria en ventajas competitivas
+            </p>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="risk-card" style="border-left-color: #4f46e5;">
+                    <div class="text-4xl mb-3">🌐</div>
+                    <h3 class="font-bold text-lg mb-2">Vendor Lock-in</h3>
+                    <p class="text-sm text-gray-600 mb-3">Dependencia de un solo proveedor</p>
+                    <div class="bg-indigo-50 p-3 rounded-lg text-xs">
+                        <strong>Solución:</strong> Arquitectura multi-modelo con failover automático
+                    </div>
+                </div>
+
+                <div class="risk-card" style="border-left-color: #10b981;">
+                    <div class="text-4xl mb-3">🔒</div>
+                    <h3 class="font-bold text-lg mb-2">Soberanía de Datos</h3>
+                    <p class="text-sm text-gray-600 mb-3">Procesamiento en regiones externas</p>
+                    <div class="bg-green-50 p-3 rounded-lg text-xs">
+                        <strong>Solución:</strong> Despliegue regional y cumplimiento GDPR
+                    </div>
+                </div>
+
+                <div class="risk-card" style="border-left-color: #f59e0b;">
+                    <div class="text-4xl mb-3">⚡</div>
+                    <h3 class="font-bold text-lg mb-2">Uptime Operativo</h3>
+                    <p class="text-sm text-gray-600 mb-3">Caídas de servicio críticas</p>
+                    <div class="bg-amber-50 p-3 rounded-lg text-xs">
+                        <strong>Solución:</strong> Failover inteligente en tiempo real
+                    </div>
+                </div>
+
+                <div class="risk-card" style="border-left-color: #ef4444;">
+                    <div class="text-4xl mb-3">💸</div>
+                    <h3 class="font-bold text-lg mb-2">Erosión de Márgenes</h3>
+                    <p class="text-sm text-gray-600 mb-3">Costes de inferencia variables</p>
+                    <div class="bg-red-50 p-3 rounded-lg text-xs">
+                        <strong>Solución:</strong> Modelos pequeños para tareas simples
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modelo de Negocio -->
+    <section id="business" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-title">💼 Modelo de Negocio</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center mt-12">
+                <div class="space-y-6">
+                    <div class="card" style="border-left: 4px solid var(--primary);">
+                        <h3 class="font-bold text-lg mb-2">Managed AI Services</h3>
+                        <p class="text-gray-600 text-sm">$1.5k - $5k/mes por optimización continua</p>
+                    </div>
+                    <div class="card" style="border-left: 4px solid var(--secondary);">
+                        <h3 class="font-bold text-lg mb-2">Implementation Fees</h3>
+                        <p class="text-gray-600 text-sm">$5k - $50k por arquitectura propietaria</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <canvas id="revenueChart" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tecnología -->
+    <section id="tech" class="py-20 hero-gradient text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-black text-center mb-4">🏭 Arquitectura de Empleados Digitales</h2>
+            <p class="text-center text-cyan-200 mb-12">Stack tecnológico de 4 capas</p>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="glass-effect p-6 rounded-xl hover:scale-105 transition">
+                    <div class="text-4xl mb-3">🧠</div>
+                    <h3 class="font-bold mb-2">Cerebro Dinámico</h3>
+                    <p class="text-sm text-white/80">Selección automática del LLM óptimo por tarea</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl hover:scale-105 transition">
+                    <div class="text-4xl mb-3">📚</div>
+                    <h3 class="font-bold mb-2">Memoria Privada</h3>
+                    <p class="text-sm text-white/80">RAG con bases vectoriales seguras</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl hover:scale-105 transition">
+                    <div class="text-4xl mb-3">⚙️</div>
+                    <h3 class="font-bold mb-2">Capa de Acción</h3>
+                    <p class="text-sm text-white/80">Integración con CRM, ERP y herramientas</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl hover:scale-105 transition">
+                    <div class="text-4xl mb-3">🛡️</div>
+                    <h3 class="font-bold mb-2">Auditoría Ética</h3>
+                    <p class="text-sm text-white/80">Monitorización de alucinaciones y sesgos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12 text-center">
+        <div class="text-3xl mb-3">🔔</div>
+        <div class="font-bold text-xl mb-2">AI BELL PROJECT</div>
+        <p class="text-gray-400 text-sm">© 2026 Consultoría Senior de Ingeniería de IA</p>
+    </footer>
+
+    <script>
+        let apiKey = '';
+
+        document.getElementById('api-key').addEventListener('change', (e) => {
+            apiKey = e.target.value.trim();
+        });
+
+        async function callGemini(prompt, systemInstruction) {
+            if (!apiKey) {
+                alert('⚠️ Por favor, ingresa tu API Key de Gemini primero');
+                return null;
+            }
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-preview:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        systemInstruction: { parts: [{ text: systemInstruction }] }
+                    })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error?.message || 'Error en la API');
+                }
+
+                const data = await response.json();
+                return data.candidates?.[0]?.content?.parts?.[0]?.text;
+            } catch (error) {
+                console.error('Error:', error);
+                return `❌ Error: ${error.message}`;
+            }
+        }
+
+        async function generateUseCases() {
+            const industry = document.getElementById('usecase-industry').value;
+            const resDiv = document.getElementById('usecase-result');
+            const btn = document.getElementById('btn-usecases');
+
+            if (!industry) {
+                alert('Por favor, ingresa una industria');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Generando...';
+            resDiv.classList.remove('hidden');
+            resDiv.innerHTML = '<div class="loading"></div> Analizando oportunidades...';
+
+            const result = await callGemini(
+                `Genera 3 casos de uso específicos para agentes de IA en la industria: ${industry}`,
+                "Eres un Arquitecto de Soluciones de IA. Lista 3 casos de uso concretos con formato: 1. [Nombre] - [Descripción breve]. Sé específico y profesional."
+            );
+
+            resDiv.innerHTML = result || 'Error al generar casos de uso';
+            btn.disabled = false;
+            btn.innerHTML = 'Generar Ideas ✨';
+        }
+
+        async function simulateNegotiation() {
+            const objection = document.getElementById('negotiation-objection').value;
+            const resDiv = document.getElementById('negotiation-result');
+            const btn = document.getElementById('btn-negotiation');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Analizando...';
+            resDiv.classList.remove('hidden');
+            resDiv.innerHTML = '<div class="loading"></div> Preparando respuesta...';
+
+            const result = await callGemini(
+                `El cliente dice: "${objection}". Genera una respuesta persuasiva.`,
+                "Eres Director Comercial de AI BELL. Rebate la objeción con empatía, enfocándote en ROI, soberanía de datos y arquitectura resiliente. Sé breve y contundente."
+            );
+
+            resDiv.innerHTML = result || 'Error en la simulación';
+            btn.disabled = false;
+            btn.innerHTML = 'Generar Respuesta ✨';
+        }
+
+        async function auditProcess() {
+            const input = document.getElementById('process-input').value;
+            const resDiv = document.getElementById('audit-result');
+            const btn = document.getElementById('btn-audit');
+
+            if (!input) {
+                alert('Describe el proceso a auditar');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Auditando...';
+            resDiv.classList.remove('hidden');
+            resDiv.innerHTML = '<div class="loading"></div> Analizando proceso...';
+
+            const result = await callGemini(
+                input,
+                "Eres Consultor Senior de Automatización. Audita el proceso, identifica ineficiencias y propón una solución con agentes IA (RAG + Herramientas). Sé profesional."
+            );
+
+            resDiv.innerHTML = result || 'Error en auditoría';
+            btn.disabled = false;
+            btn.innerHTML = 'Analizar ✨';
+        }
+
+        async function translateToCEO() {
+            const concept = document.getElementById('tech-concept').value;
+            const resDiv = document.getElementById('techceo-result');
+            const btn = document.getElementById('btn-techceo');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Traduciendo...';
+            resDiv.classList.remove('hidden');
+            resDiv.innerHTML = '<div class="loading"></div> Procesando...';
+
+            const result = await callGemini(
+                `Explica "${concept}" a un CEO enfocado en ROI.`,
+                "Eres Estratega de Negocios IA. Traduce conceptos técnicos a beneficios: ROI, ahorro de tiempo, reducción de riesgos. Sé breve y ejecutivo."
+            );
+
+            resDiv.innerHTML = result || 'Error de traducción';
+            btn.disabled = false;
+            btn.innerHTML = 'Traducir ✨';
+        }
+
+        async function estimateROI() {
+            const hourly = parseFloat(document.getElementById('roi-hourly').value);
+            const hours = parseFloat(document.getElementById('roi-hours').value);
+            const resDiv = document.getElementById('roi-result');
+            const btn = document.getElementById('btn-roi');
+
+            const savings = (hourly * hours * 12) - 40000;
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Calculando...';
+            resDiv.classList.remove('hidden');
+            document.getElementById('roi-display').textContent = `$${savings.toLocaleString()}`;
+            document.getElementById('roi-analysis').innerHTML = '<div class="loading"></div> Analizando...';
+
+            const analysis = await callGemini(
+                `Ahorro anual estimado: $${savings}. Explica el ROI brevemente.`,
+                "Eres analista financiero. Explica el ROI en menos de 40 palabras, enfocándote en el valor del ahorro."
+            );
+
+            document.getElementById('roi-analysis').textContent = analysis || 'Ahorro significativo estimado';
+            btn.disabled = false;
+            btn.innerHTML = 'Calcular Ahorro ✨';
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tool-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+        }
+
+        // Chart
+        window.onload = () => {
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                    datasets: [{
+                        label: 'Ingresos ($k)',
+                        data: [3, 18, 55, 180],
+                        borderColor: '#4f46e5',
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 3
+                    }, {
+                        label: 'Costes ($k)',
+                        data: [2.5, 6, 12, 22],
+                        borderColor: '#64748b',
+                        borderDash: [5, 5],
+                        tension: 0.4,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+
+</html>

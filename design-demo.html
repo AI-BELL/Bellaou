@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI BELL PROJECT - Demostración de Mejoras de Diseño</title>
+    <style>
+        /* Import Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #1a1a2e;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .demo-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .demo-header {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin-bottom: 2rem;
+            border-radius: 20px;
+        }
+
+        .demo-header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .demo-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .section {
+            background: #16213e;
+            border-radius: 16px;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .before-label {
+            background: #e74c3c;
+        }
+
+        .after-label {
+            background: #2ecc71;
+        }
+
+        /* ============= ANTES (Original) ============= */
+        .before .hero-original {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .before .card-original {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            color: #333;
+        }
+
+        .before .card-original:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .before .btn-original {
+            padding: 12px 24px;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .before .btn-original:hover {
+            background: #4338ca;
+            transform: translateY(-2px);
+        }
+
+        /* ============= DESPUÉS (Mejorado) ============= */
+        .after .hero-improved {
+            background: linear-gradient(135deg, hsl(235, 70%, 58%) 0%, hsl(280, 65%, 55%) 100%);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .after .hero-improved::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate-slow 30s linear infinite;
+            top: -25%;
+            left: -25%;
+        }
+
+        .after .hero-improved::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+            border-radius: 50%;
+        }
+
+        @keyframes rotate-slow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-30px) scale(1.1);
+            }
+        }
+
+        .after .hero-improved>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .after .hero-improved h1 {
+            animation: slideInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+        }
+
+        .after .hero-improved p {
+            animation: slideInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .after .card-improved {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1rem;
+            box-shadow:
+                0 1px 3px rgba(0, 0, 0, 0.05),
+                0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            color: #333;
+        }
+
+        .after .card-improved::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, hsl(235, 82%, 60%), hsl(280, 75%, 60%));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .after .card-improved:hover::before {
+            transform: scaleX(1);
+        }
+
+        .after .card-improved:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.12),
+                0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .after .btn-improved {
+            padding: 14px 28px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, hsl(235, 82%, 60%), hsl(280, 75%, 60%));
+            color: white;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+        }
+
+        .after .btn-improved::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .after .btn-improved:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .after .btn-improved:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 8px 25px rgba(79, 70, 229, 0.5),
+                0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Tabs comparison */
+        .tabs-demo {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 0.5rem;
+        }
+
+        .before .tab-original {
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .before .tab-original.active {
+            color: white;
+            border-bottom-color: #06b6d4;
+        }
+
+        .after .tab-improved {
+            padding: 14px 24px;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .after .tab-improved::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px 8px 0 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .after .tab-improved:hover::before {
+            opacity: 1;
+        }
+
+        .after .tab-improved.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom-color: #06b6d4;
+        }
+
+        .after .tab-improved.active::before {
+            opacity: 1;
+        }
+
+        /* Risk cards */
+        .risk-cards {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .before .risk-original {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #4f46e5;
+            transition: all 0.3s;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .before .risk-original:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .after .risk-improved {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            border-left: 5px solid #4f46e5;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            color: #333;
+        }
+
+        .after .risk-improved::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(79, 70, 229, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .after .risk-improved:hover::before {
+            opacity: 1;
+        }
+
+        .after .risk-improved:hover {
+            transform: translateX(8px) scale(1.02);
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.12),
+                -5px 0 20px rgba(79, 70, 229, 0.2);
+        }
+
+        .feature-list {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-list h3 {
+            margin-bottom: 1rem;
+            color: #06b6d4;
+        }
+
+        .feature-list ul {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1>🎨 Demostración de Mejoras de Diseño</h1>
+            <p>AI BELL PROJECT - Comparación Antes vs Después</p>
+        </div>
+
+        <!-- Hero Section Comparison -->
+        <h2 style="margin-bottom: 1rem; font-size: 2rem;">1. Hero Section</h2>
+        <div class="comparison">
+            <div class="section before">
+                <span class="section-label before-label">ANTES</span>
+                <div class="hero-original">
+                    <h1 style="font-size: 2rem; margin-bottom: 1rem;">Infraestructura de IA</h1>
+                    <p style="opacity: 0.9;">para Empresas del Futuro</p>
+                </div>
+                <div style="margin-top: 1rem; color: #bbb; font-size: 0.9rem;">
+                    ℹ️ Gradiente estático, sin animaciones
+                </div>
+            </div>
+            <div class="section after">
+                <span class="section-label after-label">DESPUÉS</span>
+                <div class="hero-improved">
+                    <h1 style="font-size: 2rem; margin-bottom: 1rem;">Infraestructura de IA</h1>
+                    <p style="opacity: 0.9;">para Empresas del Futuro</p>
+                </div>
+                <div style="margin-top: 1rem; color: #2ecc71; font-size: 0.9rem;">
+                    ✨ Elementos animados, entrada suave, efectos flotantes
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards Comparison -->
+        <h2 style="margin-bottom: 1rem; font-size: 2rem;">2. Cards</h2>
+        <div class="comparison">
+            <div class="section before">
+                <span class="section-label before-label">ANTES</span>
+                <div class="card-original">
+                    <h3 style="margin-bottom: 0.5rem;">Managed AI Services</h3>
+                    <p style="font-size: 0.9rem; color: #666;">$1.5k - $5k/mes por optimización continua</p>
+                </div>
+                <div style="margin-top: 1rem; color: #bbb; font-size: 0.9rem;">
+                    ℹ️ Hover simple, sin borde superior
+                </div>
+            </div>
+            <div class="section after">
+                <span class="section-label after-label">DESPUÉS</span>
+                <div class="card-improved">
+                    <h3 style="margin-bottom: 0.5rem;">Managed AI Services</h3>
+                    <p style="font-size: 0.9rem; color: #666;">$1.5k - $5k/mes por optimización continua</p>
+                </div>
+                <div style="margin-top: 1rem; color: #2ecc71; font-size: 0.9rem;">
+                    ✨ Borde gradiente en hover, transform mejorado, shadows dinámicas
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons Comparison -->
+        <h2 style="margin-bottom: 1rem; font-size: 2rem;">3. Botones</h2>
+        <div class="comparison">
+            <div class="section before">
+                <span class="section-label before-label">ANTES</span>
+                <button class="btn-original">Probar Herramientas IA</button>
+                <div style="margin-top: 1rem; color: #bbb; font-size: 0.9rem;">
+                    ℹ️ Color sólido, hover básico
+                </div>
+            </div>
+            <div class="section after">
+                <span class="section-label after-label">DESPUÉS</span>
+                <button class="btn-improved">Probar Herramientas IA ✨</button>
+                <div style="margin-top: 1rem; color: #2ecc71; font-size: 0.9rem;">
+                    ✨ Gradiente vibrante, efecto ripple al click, shadows dramáticas
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Comparison -->
+        <h2 style="margin-bottom: 1rem; font-size: 2rem;">4. Tabs</h2>
+        <div class="comparison">
+            <div class="section before">
+                <span class="section-label before-label">ANTES</span>
+                <div class="tabs-demo">
+                    <button class="tab-original active">💡 Casos de Uso</button>
+                    <button class="tab-original">🤝 Negociación</button>
+                    <button class="tab-original">🔍 Auditoría</button>
+                </div>
+                <div style="color: #bbb; font-size: 0.9rem;">
+                    ℹ️ Solo border-bottom en activo
+                </div>
+            </div>
+            <div class="section after">
+                <span class="section-label after-label">DESPUÉS</span>
+                <div class="tabs-demo">
+                    <button class="tab-improved active">💡 Casos de Uso</button>
+                    <button class="tab-improved">🤝 Negociación</button>
+                    <button class="tab-improved">🔍 Auditoría</button>
+                </div>
+                <div style="color: #2ecc71; font-size: 0.9rem;">
+                    ✨ Background en activo, hover sutil, transiciones suaves
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Cards Comparison -->
+        <h2 style="margin-bottom: 1rem; font-size: 2rem;">5. Risk Cards</h2>
+        <div class="comparison">
+            <div class="section before">
+                <span class="section-label before-label">ANTES</span>
+                <div class="risk-cards">
+                    <div class="risk-original">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌐</div>
+                        <h4 style="margin-bottom: 0.5rem;">Vendor Lock-in</h4>
+                        <p style="font-size: 0.85rem; color: #666;">Dependencia de un solo proveedor</p>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem; color: #bbb; font-size: 0.9rem;">
+                    ℹ️ Border de 4px, transform simple
+                </div>
+            </div>
+            <div class="section after">
+                <span class="section-label after-label">DESPUÉS</span>
+                <div class="risk-cards">
+                    <div class="risk-improved">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌐</div>
+                        <h4 style="margin-bottom: 0.5rem;">Vendor Lock-in</h4>
+                        <p style="font-size: 0.85rem; color: #666;">Dependencia de un solo proveedor</p>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem; color: #2ecc71; font-size: 0.9rem;">
+                    ✨ Border 5px, gradiente de fondo, transform + scale, shadows laterales
+                </div>
+            </div>
+        </div>
+
+        <!-- Color Palette -->
+        <div class="section" style="margin-top: 2rem;">
+            <h2 style="margin-bottom: 1rem;">6. Paleta de Colores Mejorada (HSL)</h2>
+            <div class="color-palette">
+                <div class="color-swatch" style="background: hsl(235, 82%, 60%);">
+                    Primary<br>235, 82%, 60%
+                </div>
+                <div class="color-swatch" style="background: hsl(188, 94%, 45%);">
+                    Secondary<br>188, 94%, 45%
+                </div>
+                <div class="color-swatch" style="background: hsl(280, 75%, 60%);">
+                    Accent<br>280, 75%, 60%
+                </div>
+                <div class="color-swatch" style="background: hsl(142, 76%, 45%);">
+                    Success<br>142, 76%, 45%
+                </div>
+                <div class="color-swatch" style="background: hsl(38, 92%, 50%);">
+                    Warning<br>38, 92%, 50%
+                </div>
+            </div>
+            <div style="margin-top: 1rem; color: #2ecc71;">
+                ✨ Colores más vibrantes y saturados usando HSL en vez de hex genéricos
+            </div>
+        </div>
+
+        <!-- Features Summary -->
+        <div class="feature-list">
+            <h3>✨ Mejoras Implementadas en esta Demo</h3>
+            <ul>
+                <li>Tipografía Google Fonts (Inter) con antialiasing</li>
+                <li>Paleta HSL más vibrante y moderna</li>
+                <li>Hero section con elementos animados flotantes</li>
+                <li>Animaciones de entrada con slideInUp</li>
+                <li>Cards con borde superior gradiente en hover</li>
+                <li>Botones con efecto ripple y gradientes</li>
+                <li>Tabs con background mejorado en estado activo</li>
+                <li>Risk cards con gradiente de fondo y transform mejorado</li>
+                <li>Transiciones cubic-bezier suaves (0.4, 0, 0.2, 1)</li>
+                <li>Shadows más dramáticas y múltiples layers</li>
+            </ul>
+        </div>
+
+        <div
+            style="text-align: center; margin-top: 3rem; padding: 2rem; background: rgba(6, 182, 212, 0.1); border-radius: 16px;">
+            <h2 style="margin-bottom: 1rem; color: #06b6d4;">💡 ¿Qué sigue?</h2>
+            <p style="opacity: 0.9; margin-bottom: 1.5rem;">
+                Estas mejoras pueden aplicarse al archivo principal AI_Bell_Project.html
+            </p>
+            <div style="font-size: 0.9rem; opacity: 0.7;">
+                Navega por la página y haz hover sobre los elementos para ver las diferencias
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
